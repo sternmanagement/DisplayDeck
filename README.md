@@ -1,0 +1,61 @@
+# DisplayDeck
+
+A native macOS app (SwiftUI, Apple Silicon) for taking full control of your displays, including **true stretched resolution for games** on a MacBook, with no black bars.
+
+## Features
+
+- **Stretched resolution.** Run at 1440×1080, 1280×960, 1024×768, 1280×1024, or any custom size, stretched to fill the whole panel edge to edge at up to 120 Hz.
+- **Every resolution.** Pick any mode your displays support, including hidden low-resolution (1×) and non-default modes.
+- **Refresh rate.** Switch between 120, 60, 50 and 48 Hz on ProMotion panels.
+- **Brightness** slider for built-in and Apple displays.
+- **Main display and mirroring** controls, plus a live map of how your displays are arranged.
+- **Safe changes.** Every resolution change rolls back after 15 seconds unless you press Keep.
+- **Menu bar** quick switcher, and global hotkeys that work mid-game:
+  - `⌃⌥⌘S`: turn stretched mode on or off
+  - `⌃⌥⌘R`: panic button, restores everything to normal
+
+## How stretched mode works
+
+macOS mirroring always keeps a picture's shape, so a 4:3 resolution on a 16:10 MacBook gets black bars on the sides. DisplayDeck works around that:
+
+1. It creates a virtual display at your gaming resolution (for example 1440×1080) and makes it the main screen. Games open there and see exactly that resolution.
+2. It captures that display with ScreenCaptureKit and draws it in a click-through window covering your real panel, scaled to fill every pixel. That is the stretch.
+3. It keeps the mouse pointer on the gaming display.
+
+All of this is temporary. Press Stop, press `⌃⌥⌘R`, or quit DisplayDeck, and macOS restores your normal desktop.
+
+**In your game:** choose the same resolution (for example 1440×1080) and Fullscreen.
+
+The first time, macOS asks for **Screen Recording** permission (System Settings › Privacy & Security › Screen & System Audio Recording). The app needs it to draw the stretched picture. Local builds are ad-hoc signed, so macOS may ask again after a rebuild.
+
+## Build
+
+Requires macOS 14+ on Apple Silicon and the Xcode Command Line Tools. The full Xcode app is not needed.
+
+```bash
+./build.sh            # builds and installs ~/Applications/DisplayDeck.app
+./build.sh --no-install
+```
+
+Self-test: turns stretched mode on for 4 seconds, logs the result, then restores everything.
+
+```bash
+~/Applications/DisplayDeck.app/Contents/MacOS/DisplayDeck --selftest
+```
+
+## Project layout
+
+| Path | What it does |
+| --- | --- |
+| `Sources/DisplayDeck/DisplayManager.swift` | Reads and changes display modes, main display, mirroring, brightness, keep-or-revert |
+| `Sources/DisplayDeck/StretchController.swift` | Stretched mode: virtual display, arrangement, presets, global hotkeys |
+| `Sources/DisplayDeck/StretchRenderer.swift` | Captures the virtual display and draws it stretched; keeps the cursor on it |
+| `Sources/DisplayDeck/Views.swift` | All the SwiftUI screens and the menu bar menu |
+| `Sources/VirtualDisplayBridge` | Headers for macOS's `CGVirtualDisplay` (private API, also used by Chromium and BetterDisplay) |
+
+## Notes
+
+- This uses private macOS APIs (`CGVirtualDisplay`, `DisplayServices`), so it can't go on the Mac App Store, and a future macOS update could break it.
+- Stretching adds about one frame of latency, since frames go through ScreenCaptureKit.
+
+MIT licensed.
