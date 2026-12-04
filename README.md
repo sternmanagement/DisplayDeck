@@ -28,6 +28,27 @@ All of this is temporary. Press Stop, press `⌃⌥⌘R`, or quit DisplayDeck, a
 
 The first time, macOS asks for **Screen Recording** permission (System Settings › Privacy & Security › Screen & System Audio Recording). The app needs it to draw the stretched picture. Local builds are ad-hoc signed, so macOS may ask again after a rebuild.
 
+## Install
+
+Needs a Mac with Apple Silicon (M1 or newer) on macOS 14 or later.
+
+### Easiest: one line in Terminal (no security pop-up)
+
+Open **Terminal** (press ⌘Space, type Terminal, press Return), paste this, and press Return:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/sternmanagement/DisplayDeck/main/install.sh | bash
+```
+
+It downloads the latest release, puts DisplayDeck in your Applications folder and opens it. Downloads made from Terminal aren't flagged by macOS, so there's no "Apple could not verify" warning. You can read [install.sh](install.sh) first; it's short.
+
+### Or: download the DMG
+
+1. Download **DisplayDeck-x.y.z.dmg** from the [latest release](https://github.com/sternmanagement/DisplayDeck/releases/latest).
+2. Open it and drag **DisplayDeck** onto **Applications**.
+3. Open DisplayDeck. macOS will say it can't verify the app, because it isn't notarized by Apple (that needs a paid Apple Developer account). Click **Done**, not Move to Trash.
+4. Open **System Settings › Privacy & Security**, scroll down, and click **Open Anyway** next to DisplayDeck. Confirm with your password. You only do this once.
+
 ## Build
 
 Requires macOS 14+ on Apple Silicon and the Xcode Command Line Tools. The full Xcode app is not needed.
