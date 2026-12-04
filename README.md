@@ -35,7 +35,18 @@ Requires macOS 14+ on Apple Silicon and the Xcode Command Line Tools. The full X
 ```bash
 ./build.sh            # builds and installs ~/Applications/DisplayDeck.app
 ./build.sh --no-install
+Scripts/make-dmg.sh   # builds build/DisplayDeck-<version>.dmg (drag-to-Applications installer)
 ```
+
+**Releasing a new version:** bump `CFBundleShortVersionString` in `Resources/Info.plist`, run `Scripts/make-dmg.sh`, then:
+
+```bash
+gh release create v1.2.0 build/DisplayDeck-1.2.0.dmg --title "DisplayDeck 1.2" --notes "What changed"
+```
+
+The Terminal installer always grabs the newest release's DMG.
+
+**No-warning DMG (optional):** with an Apple Developer Program membership ($99/yr), set `DEVELOPER_ID` and `NOTARY_PROFILE` (see the top of `Scripts/make-dmg.sh`) and the script signs and notarizes the DMG, so it opens with no warning at all.
 
 Self-test: turns stretched mode on for 4 seconds, logs the result, then restores everything.
 
